@@ -1,4 +1,4 @@
-import{T,V,add,group,M,cyl,rbox,ball,texMat,textTex}from'/src/kit.js';import{makeScene}from'/src/stage.js';import{makeKid,makeCat,HEROES,RIVALS,customize,HAIR_COLORS,CLOTH_COLORS}from'/src/characters.js';import*as G from'/src/gear.js';import*as W from'/src/world.js';import*as N from'/src/network.js';
+import{T,V,add,group,M,cyl,rbox,ball,texMat,textTex}from'/src/kit.js';import{makeScene}from'/src/stage.js';import{makeKid,makeCat,HEROES,RIVALS,customize,HAIR_COLORS,CLOTH_COLORS}from'/src/characters.js';import*as G from'/src/gear.js';import*as W from'/src/world.js';import*as N from'/src/network.js';import*as I from'/src/winter.js';
 const cam=(p,t,f=30)=>{const c=new T.PerspectiveCamera(f,1,.05,900);c.position.set(...p);c.lookAt(...t);return c};
 const floor=(s,y=0)=>{const m=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.17,color:'#12304d'}));m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;s.add(m)};
 const studio=(o={})=>{const s=makeScene({studio:'#fff',area:2.6,...o});s.background=null;floor(s);return s};
@@ -73,3 +73,10 @@ export const SHOTS={
 
 const DEF={noa:{hair:5,vest:0,overalls:4,boots:2},adam:{hair:3,vest:5,overalls:1,boots:6}};
 for(const h of['noa','adam'])for(const p of['hair','vest','overalls','boots'])for(let i=0;i<8;i++)SHOTS[`cu_${h}_${p}_${i}`]=one(s=>{const pick={...DEF[h],[p]:i},c=Object.fromEntries(Object.entries(pick).map(([k,v])=>[k,(k=='hair'?HAIR_COLORS:CLOTH_COLORS)[v]]));put(s,(h=='noa'?hips:wave)(makeKid(customize(H[h],c))),0,0,h=='noa'?.12:-.12)});
+
+// winter toys
+const IB=I.SNOW_BLASTERS;
+for(const n in IB)SHOTS['w_'+n]=()=>{const s=studio({area:.8});put(s,IB[n](),0,0,1.05,.2);return{w:640,h:440,scene:s,cam:cam([0,.62,2.6],[.05,.23,0],{ducky:11,pump:13,shower:12,whale:15}[n])}};
+SHOTS.w_balloon=one(s=>{put(s,I.snowman(.36),-.16,0,.2,.166);put(s,I.snowman(.31,'#1e88c9'),.17,.05,-.3,.143)},{w:440,h:360,p:[0,.55,3],t:[0,.18,0],f:11});
+SHOTS.w_jumbo=one(s=>put(s,I.snowman(.5),0,0,.2,.23),{w:440,h:360,p:[0,.6,3],t:[0,.25,0],f:12});
+SHOTS.w_sprinkler=one(s=>put(s,G.sprinkler(),0,0,.3),{w:440,h:360,p:[0,.8,3],t:[0,.12,0],f:9});

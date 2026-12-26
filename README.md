@@ -2,6 +2,8 @@
 
 A 3D water-fight game for kids that practises maths and English, in Hebrew and English. Noa or Adam crosses the neighbourhood to bring Mitzi the cat home, splashing the rivals who wear the right answers. Works with keyboard and mouse, or touch.
 
+Pick summer or winter on the start screen. Winter swaps the water for snowball launchers, snow piles and throwable snowmen.
+
 ## Play it locally
 
 ```bash
@@ -15,6 +17,7 @@ Then open http://localhost:8080. The game needs a web server; opening `index.htm
 - `game/` is the page itself. `game/src` is a link to `src/`, so on Windows turn on git's `core.symlinks` before cloning.
 - `src/questions.js` holds the questions, words and the topics for each grade.
 - `src/game.js` holds the levels, places, rivals and camera. `src/text.js` holds every on-screen text in both languages.
+- `src/winter.js` holds everything that belongs to winter: launchers, snowmen, snow piles, colours and falling snow.
 - `board/` holds the checks and the design-board scripts. `project/` holds the design board's pages.
 
 `npm run build` writes a copy to `dist/` with the link replaced by real files, ready to host. `npm test` checks the questions and the routes. The other checks, such as `node board/bot.cjs 0 mix 3`, also need Playwright.

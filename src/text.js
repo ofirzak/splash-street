@@ -1,6 +1,7 @@
 // Every on-screen string, English then Hebrew.
 const S = {
   tag: ['A water fight that makes you think', 'קרב מים שמפעיל את הראש'], play: ['Play', 'יוצאים לדרך'], cont: ['Continue', 'ממשיכים'], fresh: ['New game', 'משחק חדש'],
+  season: ['Season', 'עונה'], summer: ['Summer', 'קיץ'], winter: ['Winter', 'חורף'],
   hero: ['Your hero', 'הדמות שלכם'], noa: ['Noa', 'נועה'], adam: ['Adam', 'אדם'], hair: ['Hair', 'שיער'], vest: ['Vest', 'אפוד'], overalls: ['Overalls', 'אוברול'], boots: ['Boots', 'מגפיים'], surprise: ['Surprise me', 'הפתיעו אותי'],
   topic: ['Subject', 'מקצוע'], learn: ['Learning', 'לומדים'], fight: ['Level', 'רמה'], grade: ['Grade', 'כיתה'], topics: ['Topics', 'נושאים'], all: ['All', 'הכול'], look: ['Hero', 'דמות'], speed: ['Speed', 'מהירות'], lives: ['Lives', 'חיים'], enemies: ['Rivals', 'יריבים'], math: ['Maths', 'חשבון'], english: ['English', 'אנגלית'], mix: ['Both', 'גם וגם'], mine: ['My list', 'הרשימה שלי'], none: ['Just splash', 'רק מים'],
   qlang: ['Questions in', 'שפת השאלות'], both: ['Both', 'שתיהן'], easy: ['Puddle', 'שלולית'], mid: ['Stream', 'נחל'], hard: ['Waterfall', 'מפל'],
@@ -20,6 +21,17 @@ const S = {
   'add': ['Adding', 'חיבור'], sub: ['Taking away', 'חיסור'], times: ['Times tables', 'כפל'], divide: ['Dividing', 'חילוק'], missing: ['Missing numbers', 'מספר חסר'], pattern: ['Number patterns', 'סדרות'], compare: ['Comparing numbers', 'השוואת מספרים'], check: ['Checking sums', 'בדיקת תרגילים'], story: ['Word problems', 'שאלות מילוליות'], 'order of operations': ['Order of operations', 'סדר פעולות'], fractions: ['Fractions', 'שברים'], decimals: ['Decimals', 'מספרים עשרוניים'], percent: ['Percentages', 'אחוזים'], 'order numbers': ['Ordering numbers', 'סידור מספרים'],
   words: ['Picture words', 'מילים ותמונות'], translate: ['Translating', 'תרגום'], letters: ['First letters', 'אות ראשונה'], opposites: ['Opposites', 'הפכים'], 'past tense': ['Past tense', 'זמן עבר'], plurals: ['Plurals', 'רבים'], grammar: ['Grammar', 'דקדוק'], spelling: ['Spelling', 'איות'], sentences: ['Building sentences', 'בניית משפטים'], 'my list': ['My list', 'הרשימה שלי'],
 };
+// In winter these take over from the line with the same name.
+const W = {
+  tag: ['A snowball fight that makes you think', 'קרב שלג שמפעיל את הראש'], none: ['Just snowballs', 'רק שלג'], easy: ['Snowflake', 'פתית'], mid: ['Snowdrift', 'ערימת שלג'], hard: ['Blizzard', 'סופת שלג'],
+  s1: ['A snowball scared Mitzi. She ran off, and her bell broke into four pieces.', 'כדור שלג הבהיל את מיצי. היא ברחה, והפעמון שלה נשבר לארבעה חלקים.'], s2: ['The whole street is in a snowball fight. Hit the right answers to win each piece.', 'כל הרחוב באמצע קרב שלג. פגעו בתשובות הנכונות וזכו בכל חלק.'],
+  rSoak: ['Hit {n} rivals', 'פגעו ב־{n} יריבים'], rCap: ['His ring is flat. Snowball the Captain!', 'הגלגל התרוקן. הפגיזו את הקפטן בשלג!'],
+  ducky: ['Penguin Popper', 'פינגווין פופ'], pump: ['Snowball Slinger', 'מקלע כדורי שלג'], shower: ['Flurry Fan', 'מניפת פתיתים'], whale: ['Polar Bear Roller', 'דוב קוטב'], balloon: ['Little snowman', 'איש שלג קטן'], jumbo: ['Big snowman', 'איש שלג גדול'], sprinkler: ['Snow spinner', 'סביבון שלג'],
+  right: ['Yes!|Great shot!|Snow way!|You got it!|Brilliant!', 'כן!|פגיעה מעולה!|איזה קור!|בול!|מצוין!'], empty: ['Out of snow! Find a snow pile or a bucket', 'נגמר השלג! חפשו ערימת שלג או דלי'], soaked: ['Snowed under! Warming up…', 'כוסיתם בשלג! מתחממים…'], retry: ['Warm again! You go back one round', 'התחממתם! חוזרים סבב אחד אחורה'], noball: ['No snowmen left', 'נגמרו אנשי השלג'],
+  kSwap: ['Swap launcher', 'החלפת משגר שלג'],
+  kShoot: ['Fire snowballs (hold)', 'ירי כדורי שלג (לחיצה ארוכה)'], kThrow: ['Throw a snowman', 'זריקת איש שלג'], refill: ['Snow piles with a flag fill the whole tank. Buckets fill a third. Ice is slippery!', 'ערימות שלג עם דגל ממלאות את כל המיכל. דלי ממלא שליש. הקרח מחליק!'],
+};
+let cold = false; export const setCold = (on) => { cold = on; };
 export let ui = 'en'; export const setUi = (l) => { ui = l; };
-export const t = (k, v = {}) => { const s = S[k]?.[ui === 'he' ? 1 : 0] ?? k; return s.replace(/\{(\w)\}/g, (_, x) => v[x] ?? ''); };
+export const t = (k, v = {}) => { const s = (cold && W[k] || S[k])?.[ui === 'he' ? 1 : 0] ?? k; return s.replace(/\{(\w)\}/g, (_, x) => v[x] ?? ''); };
 export const some = (k) => { const a = t(k).split('|'); return a[Math.floor(Math.random() * a.length)]; };

@@ -14,27 +14,28 @@ export const uNoise = { value: (() => {
   const o = [oct(32, 11), oct(64, 23), oct(128, 37), oct(256, 53)]; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) for (let c = 0; c < 4; c++) d[(y * N + x) * 4 + c] = o[c](x, y) * 255;
   const t = new T.DataTexture(d, N, N); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; })() };
 // `bake: true` reads colour, gloss and glow per vertex, so a whole house or limb is a single draw call
-export function toon({ roughness = .7, emissiveIntensity, emissive, metalness, bake, ...o } = {}) {
+// `snow: true` whitens everything that faces the sky (only for geometry baked in world space)
+export function toon({ roughness = .7, emissiveIntensity, emissive, metalness, bake, snow, ...o } = {}) {
   const m = new T.MeshToonMaterial({ ...o, ...(bake ? { vertexColors: true, side: 2 } : {}), ...(emissive ? { emissive, emissiveIntensity } : {}) }), gloss = roughness < .42, clear = !!o.transparent;
   m.userData = { gloss: gloss ? 1 : 0, glow: emissive ? (emissiveIntensity ?? 1) : 0 };
   m.onBeforeCompile = (s) => {
     s.uniforms.uHatch = uHatch; s.uniforms.uNoise = uNoise;
-    s.vertexShader = s.vertexShader.replace('void main() {', (bake ? 'attribute vec2 aux;varying vec2 vAux;' : '') + 'varying vec3 vObj;varying float vDist;void main() {' + (bake ? 'vAux=aux;' : ''))
+    s.vertexShader = s.vertexShader.replace('void main() {', (bake ? 'attribute vec2 aux;varying vec2 vAux;' : '') + (snow ? 'varying float vUp;' : '') + 'varying vec3 vObj;varying float vDist;void main() {' + (bake ? 'vAux=aux;' : '') + (snow ? 'vUp=normal.y;' : ''))
       .replace('#include <project_vertex>', '#include <project_vertex>\nvObj=position*vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));vDist=-mvPosition.z;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nlayout(location=1) out highp vec4 gInk;varying vec3 vObj;varying float vDist;uniform float uHatch;uniform sampler2D uNoise;vec4 gA,gB;float gF;' + (bake ? 'varying vec2 vAux;' : ''))
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nlayout(location=1) out highp vec4 gInk;varying vec3 vObj;varying float vDist;uniform float uHatch;uniform sampler2D uNoise;vec4 gA,gB;float gF;' + (bake ? 'varying vec2 vAux;' : '') + (snow ? 'varying float vUp;' : ''))
       .replace('#include <gradientmap_pars_fragment>', `vec3 getGradientIrradiance(vec3 normal, vec3 L){
         float d=dot(normal,L)+(gA.r-.5)*.17+(gB.g-.5)*.22*gF; float v=smoothstep(.10,.13,d);
         vec2 q=gl_FragCoord.xy/uHatch; vec4 k=texture2D(uNoise,q*.0011); float ln=abs(fract((q.x+q.y*.8+k.r*7.)/8.)-.5)*2.;
         float hat=smoothstep(.40,.62,ln+(k.b-.5)*.5), band=smoothstep(-.34,-.1,d); return vec3(mix(mix(.12,.12+.3*hat,band*gF),1.,v)); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         { vec2 q=vObj.xy+vObj.z*vec2(.73,.61); gF=clamp(1.6-vDist*.055,0.,1.); gA=texture2D(uNoise,q*.2); gB=texture2D(uNoise,q*vec2(.75,.16)+.37);
-          diffuseColor.rgb*=1.+(texture2D(uNoise,q*.05).r-.5)*.17+((gB.g-.5)*.15+(gA.b-.5)*.1)*gF; }`)
+          diffuseColor.rgb*=1.+(texture2D(uNoise,q*.05).r-.5)*.17+((gB.g-.5)*.15+(gA.b-.5)*.1)*gF;${snow ? '\nfloat up=gl_FrontFacing?vUp:-vUp; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.94,1.)*(1.+(gA.r-.5)*.08),smoothstep(.44,.56,up+(texture2D(uNoise,q*.13).r-.5)*.42)*smoothstep(.1,.2,vObj.y));' : ''} }`)
       .replace('#include <opaque_fragment>', `${bake ? 'outgoingLight+=diffuseColor.rgb*vAux.y;' : ''}
         #if NUM_DIR_LIGHTS > 0
         { vec3 hv=normalize(directionalLights[0].direction+normalize(vViewPosition)); float sp=dot(normalize(normal),hv)+(gA.g-.5)*.018; outgoingLight+=vec3(.62*${bake ? 'vAux.x' : gloss ? '1.' : '0.'})*smoothstep(.972,.976,sp); }
         #endif\n#include <opaque_fragment>\ngInk=${clear ? 'vec4(0.)' : 'vec4(normalize(normal),vDist)'};`);
   };
-  m.customProgramCacheKey = () => 'toon' + (bake ? 'b' : gloss) + clear; return m;
+  m.customProgramCacheKey = () => 'toon' + (bake ? 'b' : gloss) + clear + (snow ? 's' : ''); return m;
 }
 const cache = new Map();
 export function M(color, rough = 0.62, extra = {}) {
