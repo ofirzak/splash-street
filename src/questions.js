@@ -1,6 +1,6 @@
 // All learning content lives here. A round is either
 //   { kind:'pick', options:[..], answer }            hit the one right answer
-//   { kind:'seq', items:[..], extra:[..], via }      hit them in order (via 'kids' = vests, 'targets' = moving letters)
+//   { kind:'seq', items:[..], extra:[..], via }      hit them in order (via 'kids' = answer cards over the rivals, 'targets' = moving letters)
 // q = { en, he, big }: `big` is language-free (a sum, a picture, a sentence with a gap) and always reads left to right.
 // topic / skill feed the summary at the end; `full` is the solved line shown after a right answer; `say` is read aloud.
 const R = Math.random, int = (a, b) => a + Math.floor(R() * (b - a + 1)), of = (a) => a[Math.floor(R() * a.length)];
@@ -94,7 +94,7 @@ const MAKE = { ...Object.fromEntries(['add', 'sub', 'times', 'divide', 'missing'
 const SHAPE = { spelling: 'seq', 'order numbers': 'order', sentences: 'order' }; // everything else is a pick round
 
 // ---------------------------------------------------------------- choosing the next round
-// flavour: 'pick' (vests), 'seq' (moving targets), 'order' (vests in order). It is a wish: with one topic chosen, that topic always wins.
+// flavour: 'pick' (rivals), 'seq' (moving targets), 'order' (rivals in order). It is a wish: with one topic chosen, that topic always wins.
 // Missed questions come back a few rounds later.
 export class Asker {
   constructor({ subject = 'mix', grade = 3, topics = {}, lang = 'en', list = '', enemies = 4 }) { Object.assign(this, { subject, grade, lang, enemies, list: parseList(list), recent: [], missed: [], n: 0 }); this.on = {}; for (const s of ['math', 'english']) { const all = topicsFor(s, grade), mine = all.filter(k => topics[s]?.includes(k)); this.on[s] = mine.length ? mine : all; } }

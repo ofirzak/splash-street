@@ -1,6 +1,6 @@
 # Splash Street
 
-A 3D water-fight game for kids that practises maths and English, in Hebrew and English. Noa or Adam crosses the neighbourhood to bring Mitzi the cat home, splashing the rivals who wear the right answers. Works with keyboard and mouse, or touch.
+A 3D water-fight game for kids that practises maths and English, in Hebrew and English. Noa or Adam crosses the neighbourhood to bring Mitzi the cat home, splashing the rivals who have the right answers above their heads. Works with keyboard and mouse, or touch.
 
 Pick summer or winter on the start screen. Winter swaps the water for snowball launchers, snow piles and throwable snowmen.
 
@@ -20,6 +20,7 @@ Then open http://localhost:8080. The game needs a web server; opening `index.htm
 - `game/models/` takes models made in Blender. Its README explains how; `src/models.js` loads them.
 - `src/questions.js` holds the questions, words and the topics for each grade.
 - `src/game.js` holds the levels, places, rivals and camera. `src/text.js` holds every on-screen text in both languages.
+- `src/saves.js` keeps the saved games, one for each child: in the browser, and also in the player's own Claude account when the game runs as a Claude artifact.
 - `src/pads.js` reads the controllers and holds the button layout. What belongs to one player is listed at the top of the `Game` part of `src/game.js`.
 - `src/winter.js` holds everything that belongs to winter: launchers, snowmen, snow piles, colours and falling snow.
 - `board/` holds the checks and the design-board scripts. `project/` holds the design board's pages.
