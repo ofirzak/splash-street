@@ -1,0 +1,4 @@
+node_modules/
+dist/
+board/shots/
+board/web/

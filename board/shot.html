@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0}@font-face{font-family:Andika;font-weight:700;src:url(/node_modules/@fontsource/andika/files/andika-latin-700-normal.woff2)}@font-face{font-family:'Titan One';src:url(/node_modules/@fontsource/titan-one/files/titan-one-latin-400-normal.woff2)}</style>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import * as T from 'three';import{setup,inkRenderer}from'/src/stage.js';import{SHOTS}from'/board/shots.js';
+await document.fonts.load('700 40px Andika');await document.fonts.load('40px "Titan One"');
+const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});document.body.append(r.domElement);setup(r);const ink=inkRenderer(r);
+window.names=Object.keys(SHOTS);
+window.shoot=(n,k=1)=>{const o=SHOTS[n]();r.setSize(o.w*k,o.h*k);o.cam.aspect=o.w/o.h;o.cam.updateProjectionMatrix();ink(o.scene,o.cam,k*(o.ink||1.15));return[o.w*k,o.h*k]};
+window.ready=1;
+</script>

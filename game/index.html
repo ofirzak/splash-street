@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Splash Street</title>
+<meta name="claude:search" content="Splash Street is a 3D water-fight game for children that practises maths and English, with menus and questions in English and Hebrew. The player picks a hero, a school grade and topics, then runs through a cartoon neighbourhood and splashes the kid whose vest shows the right answer, or spells words by hitting moving letters. Bright comic look with ink outlines; works with keyboard and mouse or touch. An educational third- or first-person shooter with toy water blasters and balloons.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="game.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/geometries/RoundedBoxGeometry.js":"./vendor/RoundedBoxGeometry.js"}}</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud" hidden dir="ltr">
+  <div id="lives" role="img"></div>
+  <button id="bMenu" class="ib" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <button id="bView" class="ib" aria-label="Change view"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
+  <div id="quiz" hidden><div id="qText"></div><div id="qBig" dir="ltr"></div><div id="slots" dir="ltr"></div><button id="bSay" aria-label="Read aloud"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg></button></div>
+  <div id="pips"></div>
+  <div id="goal"></div>
+  <div id="starBox"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.7L12 17.5l-5.9 3.3 1.3-6.7L2.5 9.5l6.6-.8z"/></svg><b id="stars">0</b></div>
+  <button id="mini" aria-label="Map"><canvas width="264" height="264"></canvas></button>
+  <div id="cross"><i></i></div>
+  <div id="edgeL" class="edge" hidden><i>◀</i><span></span></div><div id="edgeR" class="edge" hidden><i>▶</i><span></span></div>
+  <div id="boss" hidden><i></i></div>
+  <div id="banner" hidden><b></b><span></span></div>
+  <div id="cheer" aria-live="polite"></div>
+  <div id="toast" aria-live="polite"></div>
+  <div id="gear"><button id="gun"><img alt=""></button><div id="tank"><i></i></div><button id="throwK"><img alt=""><b></b></button></div>
+  <div id="stick"><i></i></div>
+  <div id="pad"><button id="tFire" aria-label="Splash"><svg viewBox="0 0 24 24"><path d="M12 2.5c4 5 6.5 8 6.5 11.7a6.5 6.5 0 0 1-13 0C5.5 10.5 8 7.5 12 2.5z"/></svg></button><button id="tThrow" aria-label="Throw"><img alt=""><b></b></button><button id="tJump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M12 19V6M6 11.5L12 5.5l6 6"/></svg></button></div>
+</div>
+<div id="flash"></div>
+<main id="panel"></main>
+<div id="load"><b>Splash Street</b><span>Filling the balloons…</span></div>
+<script type="module" src="src/ui.js"></script>
+</body>
+</html>

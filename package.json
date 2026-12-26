@@ -1,0 +1,20 @@
+{
+  "name": "splash-street",
+  "version": "1.0.0",
+  "description": "A 3D water-fight game that practises maths and English, in Hebrew and English",
+  "scripts": {
+    "start": "npx --yes http-server game -p 8080 -c-1",
+    "build": "rm -rf dist && cp -rL game dist",
+    "test": "node board/check-questions.mjs && node board/check-routes.mjs"
+  },
+  "dependencies": {
+    "@fontsource/andika": "^6.0.0",
+    "@fontsource/fredoka": "^6.0.0",
+    "@fontsource/playpen-sans-hebrew": "^6.0.0",
+    "@fontsource/rubik": "^5.3.1",
+    "@fontsource/titan-one": "^5.3.1",
+    "three": "^0.170.0"
+  },
+  "type": "module",
+  "private": true
+}

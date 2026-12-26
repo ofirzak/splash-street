@@ -1,0 +1,1 @@
+import('../src/network.js').then(n=>{const P=Object.entries(n.PLACES);for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)console.log(P[i][0],'-',P[j][0],n.separateRoutes(P[i][1],P[j][1]));console.log('segments',n.EDGES.length)})

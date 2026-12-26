@@ -1,0 +1,107 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T16:03:53Z"
+ },
+ "title": "Splash Street design board",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1600,
+   "h": 900,
+   "title": "Splash Street, key art"
+  },
+  "Story.dc.html": {
+   "x": 0,
+   "y": 1020,
+   "w": 1600,
+   "h": 560,
+   "title": "The story"
+  },
+  "Heroes.dc.html": {
+   "x": 0,
+   "y": 1700,
+   "w": 1600,
+   "h": 1160,
+   "title": "The two heroes"
+  },
+  "Customise.dc.html": {
+   "x": 0,
+   "y": 2980,
+   "w": 1600,
+   "h": 900,
+   "title": "Choose your colours",
+   "is_interactive": true
+  },
+  "Rivals.dc.html": {
+   "x": 1680,
+   "y": 0,
+   "w": 1600,
+   "h": 960,
+   "title": "The neighbours"
+  },
+  "Gear.dc.html": {
+   "x": 1680,
+   "y": 1080,
+   "w": 1600,
+   "h": 1000,
+   "title": "Water gear"
+  },
+  "Map.dc.html": {
+   "x": 1680,
+   "y": 2200,
+   "w": 1600,
+   "h": 1180,
+   "title": "Neighbourhood map"
+  },
+  "Places.dc.html": {
+   "x": 1680,
+   "y": 3500,
+   "w": 1600,
+   "h": 1080,
+   "title": "The five places"
+  },
+  "PlayQuiz.dc.html": {
+   "x": 3360,
+   "y": 0,
+   "w": 1440,
+   "h": 810,
+   "title": "In play: hit the answer"
+  },
+  "PlaySpell.dc.html": {
+   "x": 3360,
+   "y": 930,
+   "w": 1440,
+   "h": 810,
+   "title": "In play: spell the word"
+  },
+  "Rules.dc.html": {
+   "x": 3360,
+   "y": 1860,
+   "w": 1600,
+   "h": 860,
+   "title": "Levels, questions and style"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Story.dc.html",
+  "Heroes.dc.html",
+  "Customise.dc.html",
+  "Rivals.dc.html",
+  "Gear.dc.html",
+  "Map.dc.html",
+  "Places.dc.html",
+  "PlayQuiz.dc.html",
+  "PlaySpell.dc.html",
+  "Rules.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

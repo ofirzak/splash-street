@@ -1,0 +1,18 @@
+import { Asker, parseList, WORDS, TOPICS, topicsFor } from '../src/questions.js';
+let n = 0, bad = 0; const fail = (m, r) => { if (bad++ < 12) console.log('BAD', m, JSON.stringify(r)); };
+const ev = s => +Function('return ' + s.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/%/g, '/100'))().toFixed(6), skills = {};
+for (const topic of ['math', 'english', 'mix', 'mine']) for (const grade of [1, 2, 3, 4, 5, 6]) for (const enemies of [3, 4, 5]) for (const lang of ['en', 'he', 'both']) { const a = new Asker({ subject: topic, grade, enemies, lang, list: 'capital of France = Paris\n7 x 6 = 42 | 36 | 48\nבירת ישראל = ירושלים\nelephant' });
+  for (let i = 0; i < 900; i++) { const f = ['pick', 'seq', 'order'][i % 3], r = a.next(f); n++; (skills[topic] ??= new Set()).add(r.skill); if (Math.random() < .1) a.miss(r);
+    if (!r.q.any && (!r.q.en || !r.q.he)) fail('text', r); if (/undefined|NaN/.test(JSON.stringify(r))) fail('undef', r); if (lang === 'en' && r.hebrew) fail('hebrew', r);
+    if (r.kind === 'pick') { if (r.topic === 'math' && r.skill !== 'check' && r.skill !== 'compare' && r.options.filter(o => ev(o) === ev(r.answer)).length > 1) fail('equal', r); if (r.skill === 'compare' || (r.skill === 'fractions' && /est/.test(r.q.en))) { const v = r.options.map(ev); if (ev(r.answer) !== (/biggest/.test(r.q.en) ? Math.max : Math.min)(...v)) fail('extreme', r); } if (new Set(r.options).size !== r.options.length) fail('dup', r); if (r.options.filter(o => o === r.answer).length !== 1) fail('answer', r); if (r.options.length < 2 || r.options.length > enemies || (r.options.length < 3 && r.skill !== 'check' && r.topic !== 'mine')) fail('count', r); if (r.options.some(o => o.length > 14)) fail('long', r);
+      if (r.topic === 'math' && r.q.big?.endsWith('= ?') && ev(r.q.big.slice(0, -3)) !== ev(r.answer)) fail('maths', r);
+      if (r.topic === 'math' && / = [\d.\/]+$/.test(r.full) && r.skill !== 'check') { const [l, v] = r.full.split(' = '); if (ev(l) !== ev(v)) fail('full', r); if (r.skill !== 'missing' && v !== r.answer) fail('full-answer', r); }
+      if (r.skill === 'missing' && ev(r.q.big.split('=')[0].replace('?', r.answer)) !== +r.q.big.split('= ')[1]) fail('missing', r);
+      if (r.skill === 'check') { const [l, v] = r.q.big.split(' = '); if ((ev(l) === +v) !== (r.answer === '✓')) fail('check', r); }
+    } else { if (r.items.length < 2 || r.items.length > 8) fail('items', r); if (r.via === 'targets' && r.extra.some(x => r.items.includes(x))) fail('extra', r); if (r.skill === 'order numbers' && new Set(r.items).size !== r.items.length) fail('order', r); if (r.via === 'targets' && r.topic === 'math' && ev(r.q.big.slice(0, -2)) !== +r.items.join('')) fail('digits', r); } } }
+if (new Set(WORDS.map(w => w.en)).size !== WORDS.length || new Set(WORDS.map(w => w.he)).size !== WORDS.length) fail('bank', 0);
+console.log(n, 'rounds,', bad, 'bad'); for (const k in skills) console.log(k, [...skills[k]].join(', ')); console.log(JSON.stringify(parseList('bad line here\nx =\na = b\n')));
+
+// one chosen topic must be the only one asked
+for (const s of ['math', 'english']) for (let g = 1; g <= 6; g++) for (const k of topicsFor(s, g)) { const a = new Asker({ subject: s, grade: g, topics: { [s]: [k] }, lang: 'he' }); for (let i = 0; i < 40; i++) { const r = a.next(['pick', 'seq', 'order'][i % 3]); if (r.skill !== k) console.log('WRONG TOPIC', s, g, k, r.skill); } }
+console.log(JSON.stringify(parseList('2+2\t4\t5\t3\n3 x 3 = ? = 9 | 6')).slice(0, 200)); for (let g = 1; g <= 6; g++) console.log(g, topicsFor('math', g).join(', '), '|', topicsFor('english', g).join(', '));
