@@ -42,7 +42,7 @@ h1,h2,.d{font-family:Titan,Rubik,Comic,sans-serif;font-weight:900;line-height:1.
 .edge[hidden]{display:none}
 .edge i{font-style:normal;font-size:15px;color:var(--sun)}
 .edge span{display:flex;flex-wrap:wrap;gap:4px}
-.edge b{font:700 19px/1.25 Andika,Fredoka,sans-serif;background:var(--paper);color:var(--ink);border-radius:7px;padding:0 7px;min-width:26px;text-align:center}
+.edge b{font:700 19px/1.25 Andika,Comic,Fredoka,sans-serif;background:var(--paper);color:var(--ink);border-radius:7px;padding:0 7px;min-width:26px;text-align:center}
 #edgeL{left:calc(12px + var(--sl))}
 #edgeR{right:calc(12px + var(--sr));flex-direction:row-reverse}
 #mini{position:absolute;top:calc(68px + var(--st));right:calc(16px + var(--sr));width:132px;height:132px;border-radius:50%;border:4px solid var(--ink);overflow:hidden;background:#74c44d}
