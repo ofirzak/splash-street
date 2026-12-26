@@ -4,6 +4,8 @@ A 3D water-fight game for kids that practises maths and English, in Hebrew and E
 
 Pick summer or winter on the start screen. Winter swaps the water for snowball launchers, snow piles and throwable snowmen.
 
+Game controllers work too, including Switch Joy-Cons and the Pro Controller. When two or more are connected, the start screen offers two players on a split screen: each has their own lives, tank and view, and they answer the same questions together. A left and a right Joy-Con count as one controller in Chrome. The buttons are listed under "How to play" once a controller is in use.
+
 ## Play it locally
 
 ```bash
@@ -18,6 +20,7 @@ Then open http://localhost:8080. The game needs a web server; opening `index.htm
 - `game/models/` takes models made in Blender. Its README explains how; `src/models.js` loads them.
 - `src/questions.js` holds the questions, words and the topics for each grade.
 - `src/game.js` holds the levels, places, rivals and camera. `src/text.js` holds every on-screen text in both languages.
+- `src/pads.js` reads the controllers and holds the button layout. What belongs to one player is listed at the top of the `Game` part of `src/game.js`.
 - `src/winter.js` holds everything that belongs to winter: launchers, snowmen, snow piles, colours and falling snow.
 - `board/` holds the checks and the design-board scripts. `project/` holds the design board's pages.
 

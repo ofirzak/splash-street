@@ -23,8 +23,8 @@ export function inkRenderer(r) {
       rgb=pow(clamp(rgb,0.,1.),vec3(1./2.2)); rgb*=1.+(a2.b-.5)*.06+(texture2D(uNoise,P*.0052).a-.5)*.075; e*=zc>0.?mix(1.,.35,smoothstep(14.,60.,zc)):1.;
       float al=max(a.a,e); gl_FragColor=vec4(mix(rgb,vec3(.115,.09,.2),e)*al,al); }` }));
   const qs = new T.Scene(); q.frustumCulled = false; qs.add(q); const qc = new T.Camera(), sz = new T.Vector2();
-  const draw = (scene, cam, k = 1) => { r.getDrawingBufferSize(sz); if (rt.width !== sz.x || rt.height !== sz.y) rt.setSize(sz.x, sz.y); u.px.value.set(1 / sz.x, 1 / sz.y); u.w.value = k; uHatch.value = k;
-    r.setRenderTarget(rt); r.setClearColor(0, 0); r.clear(); r.render(scene, cam); r.setRenderTarget(null); r.render(qs, qc); };
+  const draw = (scene, cam, k = 1, i = 0, n = 1) => { /* view i of n, side by side */ r.getSize(sz); const vw = sz.x / n, vh = sz.y; r.getDrawingBufferSize(sz); sz.x = Math.ceil(sz.x / n); if (rt.width !== sz.x || rt.height !== sz.y) rt.setSize(sz.x, sz.y); u.px.value.set(1 / sz.x, 1 / sz.y); u.w.value = k; uHatch.value = k;
+    r.setRenderTarget(rt); r.setClearColor(0, 0); r.clear(); r.render(scene, cam); r.setRenderTarget(null); r.setViewport(i * vw, 0, vw, vh); r.setScissor(i * vw, 0, vw, vh); r.setScissorTest(n > 1); r.render(qs, qc); r.setScissorTest(false); };
   draw.uniforms = u; draw.target = rt; return draw;
 }
 export function makeScene({ sky = 'noon', studio = null, area = 6, focus = [0, 0, 0], fog = null, shadow = 4096 } = {}) {

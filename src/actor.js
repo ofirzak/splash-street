@@ -28,6 +28,7 @@ export class Actor {
     else if (this.gun) { this.kick = damp(this.kick, 0, 18, dt); const g = this.gun, w = this.fp ? this.ghost : g.root; if (this.fp) w.scale.copy(g.root.scale); this.gunAt.lerp(a.set(.09, .14 + br * .005 + Math.abs(Math.cos(this.phase)) * .012 * r, .27 - this.kick * .05), f); w.position.copy(this.gunAt); w.rotation.set(-this.pitch - this.lean + this.kick * .04, -.06, 0); w.updateMatrix(); this.L.lerp(a.set(...g.front).applyMatrix4(w.matrix), 1 - Math.exp(-40 * dt)); this.Rr.lerp(a.set(...g.grip).applyMatrix4(w.matrix), 1 - Math.exp(-40 * dt)); }
     else { go(this.L, -.3 - .03 * i, .03 + .13 * r + sw * .06 * r, .05 - sw * .26 * r); go(this.Rr, .3 + .03 * i, .03 + .13 * r - sw * .06 * r, .05 + sw * .26 * r); }
     if (this.gun && !this.fp) this.gun.root.visible = this.pose !== 'throw' && this.pose !== 'cheer' && this.pose !== 'soaked';
+    else if (this.gun) this.ghost.visible = this.pose !== 'throw' && this.pose !== 'cheer' && this.pose !== 'soaked';
     this.hl.lerp(hl, f); this.hr.lerp(hr, f); solveIK(k.arms[0], this.L, this.hl); solveIK(k.arms[1], this.Rr, this.hr);
     this.tilt = damp(this.tilt, this.pose === 'soaked' ? Math.sin(this.t * 9) * .12 : 0, 10, dt); k.head.rotation.set(-this.lean * .9 - (this.gun ? this.pitch * .45 : 0) + br * .012, damp(k.head.rotation.y, this.look || 0, 8, dt), this.tilt - this.roll);
     this.root.rotation.y = this.yaw; this.root.scale.setScalar(S);

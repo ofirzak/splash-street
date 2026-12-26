@@ -29,9 +29,9 @@ h1,h2,.d{font-family:Titan,Rubik,Comic,sans-serif;font-weight:900;line-height:1.
 /* in play */
 #hud{position:absolute;inset:0;pointer-events:none}
 #hud button{pointer-events:auto}
-#lives{position:absolute;top:calc(14px + var(--st));left:calc(16px + var(--sl));display:flex;gap:3px;margin-left:106px;height:44px;align-items:center}
-#lives svg{width:29px;height:33px;fill:var(--water);stroke:var(--ink);stroke-width:2;transition:transform .3s,fill .3s}
-#lives .off{fill:rgba(255,253,246,.55);transform:scale(.8)}
+.h-lives{position:absolute;top:calc(14px + var(--st));left:calc(16px + var(--sl));display:flex;gap:3px;margin-left:106px;height:44px;align-items:center}
+.h-lives svg{width:29px;height:33px;fill:var(--water);stroke:var(--ink);stroke-width:2;transition:transform .3s,fill .3s}
+.h-lives .off{fill:rgba(255,253,246,.55);transform:scale(.8)}
 .ib{width:44px;height:44px;display:grid;place-items:center;background:var(--paper);border:3px solid var(--ink);border-radius:13px}
 #bMenu{position:absolute;top:calc(14px + var(--st));left:calc(16px + var(--sl))}
 #starBox{position:absolute;top:calc(14px + var(--st));right:calc(16px + var(--sr));height:44px;display:flex;align-items:center;gap:7px;padding:0 13px 0 9px;background:var(--ink);color:#fff;border-radius:13px;font:900 21px Rubik}
@@ -43,8 +43,8 @@ h1,h2,.d{font-family:Titan,Rubik,Comic,sans-serif;font-weight:900;line-height:1.
 .edge i{font-style:normal;font-size:15px;color:var(--sun)}
 .edge span{display:flex;flex-wrap:wrap;gap:4px}
 .edge b{font:700 19px/1.25 Andika,Comic,Fredoka,sans-serif;background:var(--paper);color:var(--ink);border-radius:7px;padding:0 7px;min-width:26px;text-align:center}
-#edgeL{left:calc(12px + var(--sl))}
-#edgeR{right:calc(12px + var(--sr));flex-direction:row-reverse}
+.h-edgeL{left:calc(12px + var(--sl))}
+.h-edgeR{right:calc(12px + var(--sr));flex-direction:row-reverse}
 #mini{position:absolute;top:calc(68px + var(--st));right:calc(16px + var(--sr));width:132px;height:132px;border-radius:50%;border:4px solid var(--ink);overflow:hidden;background:#74c44d}
 #mini canvas{width:100%;height:100%;display:block}
 #quiz{position:absolute;top:calc(12px + var(--st));left:50%;transform:translateX(-50%);max-width:min(600px,calc(100vw - 420px));width:max-content;min-width:270px;padding:11px 50px 12px;background:var(--paper);border:4px solid var(--ink);border-radius:20px 22px 19px 23px;text-align:center;box-shadow:0 6px 0 rgba(29,23,51,.9)}
@@ -65,10 +65,10 @@ h1,h2,.d{font-family:Titan,Rubik,Comic,sans-serif;font-weight:900;line-height:1.
 #pips i{width:20px;height:20px;border-radius:50%;border:3px solid var(--ink);background:rgba(255,253,246,.6)}
 #pips i.on{background:var(--sun)}
 #goal{position:absolute;top:calc(18px + var(--st));left:50%;transform:translateX(-50%);font-weight:700;font-size:18px;padding:7px 18px;border-radius:12px;background:var(--ink);color:#fff;white-space:nowrap}
-#goal:empty,#toast:empty{display:none}
-#cross{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink),inset 0 0 0 2px var(--ink);transition:width .12s,height .12s,margin .12s,border-color .12s}
-#cross i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
-#cross.on{width:44px;height:44px;margin:-22px;border-color:var(--sun)}
+#goal:empty,.h-toast:empty{display:none}
+.h-cross{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink),inset 0 0 0 2px var(--ink);transition:width .12s,height .12s,margin .12s,border-color .12s}
+.h-cross i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+.h-cross.on{width:44px;height:44px;margin:-22px;border-color:var(--sun)}
 #boss{position:absolute;bottom:calc(34px + var(--sb));left:50%;width:min(360px,44vw);height:26px;transform:translateX(-50%);border:4px solid var(--ink);border-radius:14px;background:var(--paper);overflow:hidden}
 #boss i{display:block;height:100%;width:0;background:var(--water)}
 #banner{position:absolute;left:0;right:0;top:27%;padding:20px 16px 22px;text-align:center;background:var(--sun);border-block:5px solid var(--ink);transform:rotate(-1.5deg) scaleX(1.03);animation:wipe 2.3s both}
@@ -76,15 +76,15 @@ h1,h2,.d{font-family:Titan,Rubik,Comic,sans-serif;font-weight:900;line-height:1.
 #banner span{font-weight:700;font-size:clamp(16px,2.2vw,22px)}
 #cheer{position:absolute;left:0;right:0;top:34%;text-align:center;font:900 clamp(38px,7vw,74px)/1 Titan,Rubik,Comic;color:var(--sun);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;opacity:0}
 #cheer.go{animation:cheer 1.3s}
-#toast{position:absolute;left:50%;bottom:calc(120px + var(--sb));transform:translateX(-50%);max-width:min(560px,calc(100vw - 32px));width:max-content;text-align:center;padding:10px 20px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:18px}
-#gear{position:absolute;right:calc(18px + var(--sr));bottom:calc(16px + var(--sb));display:flex;align-items:flex-end;gap:10px}
-#gun,#throwK{width:86px;height:86px;border:4px solid var(--ink);border-radius:20px;background:var(--paper);padding:7px;position:relative}
-#throwK{width:68px;height:68px}
-#gun img,#throwK img,#tThrow img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
-#throwK b,#tThrow b{position:absolute;right:-8px;top:-10px;min-width:28px;height:28px;padding:0 5px;border-radius:14px;background:var(--red);color:#fff;border:3px solid var(--ink);font:900 14px/21px Rubik;text-align:center}
-#tank{width:34px;height:128px;border:4px solid var(--ink);border-radius:17px;background:var(--paper);overflow:hidden;position:relative}
-#tank i{position:absolute;inset:auto 0 0;height:100%;background:var(--water);border-top:4px solid #9fe0ff;transform-origin:bottom}
-#tank.low{animation:low .5s infinite alternate}
+.h-toast{position:absolute;left:50%;bottom:calc(120px + var(--sb));transform:translateX(-50%);max-width:min(560px,calc(100vw - 32px));width:max-content;text-align:center;padding:10px 20px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:18px}
+.h-gear{position:absolute;right:calc(18px + var(--sr));bottom:calc(16px + var(--sb));display:flex;align-items:flex-end;gap:10px}
+.h-gun,.h-throwK{width:86px;height:86px;border:4px solid var(--ink);border-radius:20px;background:var(--paper);padding:7px;position:relative}
+.h-throwK{width:68px;height:68px}
+.h-gun img,.h-throwK img,#tThrow img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.h-throwK b,#tThrow b{position:absolute;right:-8px;top:-10px;min-width:28px;height:28px;padding:0 5px;border-radius:14px;background:var(--red);color:#fff;border:3px solid var(--ink);font:900 14px/21px Rubik;text-align:center}
+.h-tank{width:34px;height:128px;border:4px solid var(--ink);border-radius:17px;background:var(--paper);overflow:hidden;position:relative}
+.h-tank i{position:absolute;inset:auto 0 0;height:100%;background:var(--water);border-top:4px solid #9fe0ff;transform-origin:bottom}
+.h-tank.low{animation:low .5s infinite alternate}
 #stick,#pad{display:none}
 .touch #stick{display:block;position:absolute;left:calc(34px + var(--sl));bottom:calc(30px + var(--sb));width:124px;height:124px;border-radius:50%;border:4px solid rgba(255,253,246,.85);background:rgba(29,23,51,.22)}
 #stick i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:var(--paper);border:4px solid var(--ink)}
@@ -96,13 +96,31 @@ h1,h2,.d{font-family:Titan,Rubik,Comic,sans-serif;font-weight:900;line-height:1.
 #tJump{right:calc(48px + var(--sr));bottom:calc(156px + var(--sb));width:66px;height:66px;background:var(--paper)}
 #tJump svg{width:34px;height:34px}
 #pad button.dn{transform:scale(.93);filter:brightness(1.08)}
-.touch #gear{right:calc(136px + var(--sr));bottom:calc(114px + var(--sb));align-items:center;flex-direction:row}
-.touch #throwK{display:none}.touch.many #throwK{display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:15px}.touch.many #throwK>*{display:none}.touch.many #throwK::after{content:'⇄';font:700 26px/1 Rubik,sans-serif;color:var(--ink)}
-.touch #gun{width:66px;height:66px;padding:5px;border-radius:17px}
-.touch #tank{height:84px;width:26px}
-.touch #toast{bottom:calc(230px + var(--sb))}
+.touch .h-gear{right:calc(136px + var(--sr));bottom:calc(114px + var(--sb));align-items:center;flex-direction:row}
+.touch .h-throwK{display:none}.touch.many .h-throwK{display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:15px}.touch.many .h-throwK>*{display:none}.touch.many .h-throwK::after{content:'⇄';font:700 26px/1 Rubik,sans-serif;color:var(--ink)}
+.touch .h-gun{width:66px;height:66px;padding:5px;border-radius:17px}
+.touch .h-tank{height:84px;width:26px}
+.touch .h-toast{bottom:calc(230px + var(--sb))}
 #flash{position:absolute;inset:0;pointer-events:none;background:#fff;opacity:0}
 .pt{position:absolute;pointer-events:none;font:900 26px Rubik;color:var(--sun);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;animation:rise .9s forwards}
+
+/* one half of the screen for each player */
+.pane{position:absolute;inset:0}
+.duo .pane{right:50%;overflow:hidden;border-right:3px solid var(--ink)}
+.duo .pane+.pane{left:50%;right:0;border-right:0;border-left:3px solid var(--ink)}
+.duo #bView,.fin .pane,.fin #mini{display:none}
+.duo .h-lives{margin-left:52px}
+.duo .pane+.pane .h-lives{margin:0;left:auto;right:calc(16px + var(--sr));top:calc(64px + var(--st))}
+.duo .pane .h-gear{right:auto;left:calc(18px + var(--sl));bottom:calc(16px + var(--sb))}
+.duo .pane+.pane .h-gear{left:auto;right:calc(18px + var(--sr))}
+.duo .h-toast{max-width:calc(50vw - 32px);bottom:calc(160px + var(--sb));font-size:16px}
+.duo #mini{top:auto;bottom:calc(14px + var(--sb));left:50%;right:auto;margin-left:-66px;width:132px;height:132px}
+.duo #boss{bottom:calc(160px + var(--sb))}
+.duo #quiz{max-width:min(560px,calc(100vw - 400px))}
+.duo #stick,.duo #pad{display:none!important}
+.pads #panel :focus{outline:5px solid var(--water);outline-offset:3px}
+.pads #panel .seg :focus{outline-color:var(--sun);outline-offset:-6px}
+.pads #panel .body{padding:9px;margin:-9px}
 
 /* menus */
 #panel{position:absolute;inset:0;pointer-events:none;display:flex}
@@ -116,6 +134,7 @@ h1,h2,.d{font-family:Titan,Rubik,Comic,sans-serif;font-weight:900;line-height:1.
 .seg button{min-height:42px;padding:0 13px;font-weight:700;flex:1 0 auto}
 .seg button+button{border-inline-start:3px solid var(--ink)}
 .seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.two{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:700;font-size:15px}.two .seg{flex:1 0 auto}.padnote{margin:0;font-weight:700;font-size:15px}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tabs button{border:3px solid var(--ink);border-radius:15px;padding:8px 12px;text-align:start;min-height:62px;background:#fff}
 .tabs b{display:block;font-weight:900;font-size:18px;line-height:1.15}
@@ -166,7 +185,7 @@ textarea{width:100%;height:min(260px,36vh);font:500 17px/1.6 Rubik;padding:12px;
 @keyframes wipe{0%{clip-path:inset(0 100% 0 0)}12%,86%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
 @keyframes cheer{0%{opacity:0;scale:.5}18%{opacity:1;scale:1.080}28%,75%{opacity:1;scale:1}100%{opacity:0;translate:0 -40px}}
 @keyframes rise{to{translate:0 -60px;opacity:0}}
-@media(max-height:560px){#bView{left:calc(16px + var(--sl));top:calc(64px + var(--st))}#lives{margin-left:56px}#pips{left:calc(70px + var(--sl));top:calc(76px + var(--st))}#quiz{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 14px}#qText{flex:1 0 100%}#mini{width:92px;height:92px;top:calc(64px + var(--st))}#quiz{padding-block:6px 7px}#qText{font-size:14px}#qText.solo{font-size:17px}#qBig{font-size:26px}#qBig.long{font-size:20px}#slots{margin-top:3px}#slots i{font-size:19px;line-height:28px;height:32px;min-width:32px}.touch #toast{bottom:20px}#banner{top:22%;padding-block:12px}.edge{top:42%}.touch #edgeR{right:calc(112px + var(--sr))}.side{padding-block:calc(10px + var(--st)) calc(10px + var(--sb));gap:8px}.side h1{font-size:30px}.tag{display:none}.tabs button{min-height:44px;padding-block:4px}.big{min-height:50px;font-size:22px}.story img{height:44vh}.touch #tFire{width:88px;height:88px}.touch #tThrow{right:calc(132px + var(--sr));width:64px;height:64px}.touch #tJump{bottom:calc(134px + var(--sb));width:56px;height:56px}.touch #gear{right:calc(124px + var(--sr));bottom:calc(98px + var(--sb))}.touch #gun{width:56px;height:56px}.touch #tank{height:64px}.touch #stick{left:calc(22px + var(--sl));bottom:calc(16px + var(--sb));width:112px;height:112px}}
-@media(max-width:760px){#quiz{max-width:calc(100vw - 24px);top:calc(66px + var(--st));padding-inline:44px}#pips{top:calc(20px + var(--st));left:auto;right:calc(110px + var(--sr))}#pips i{width:14px;height:14px}#goal{top:calc(70px + var(--st));font-size:16px}#mini{top:auto;bottom:calc(238px + var(--sb));right:auto;left:calc(16px + var(--sl));width:96px;height:96px}#lives svg{width:22px;height:26px}#lives{margin-left:102px;gap:1px}.edge b{font-size:16px}.nums{grid-template-columns:repeat(2,1fr)}#boss{bottom:calc(210px + var(--sb));width:64vw}}
+@media(max-height:560px){#bView{left:calc(16px + var(--sl));top:calc(64px + var(--st))}.h-lives{margin-left:56px}#pips{left:calc(70px + var(--sl));top:calc(76px + var(--st))}#quiz{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 14px}#qText{flex:1 0 100%}#mini{width:92px;height:92px;top:calc(64px + var(--st))}#quiz{padding-block:6px 7px}#qText{font-size:14px}#qText.solo{font-size:17px}#qBig{font-size:26px}#qBig.long{font-size:20px}#slots{margin-top:3px}#slots i{font-size:19px;line-height:28px;height:32px;min-width:32px}.touch .h-toast{bottom:20px}#banner{top:22%;padding-block:12px}.edge{top:42%}.touch .h-edgeR{right:calc(112px + var(--sr))}.side{padding-block:calc(10px + var(--st)) calc(10px + var(--sb));gap:8px}.side h1{font-size:30px}.tag{display:none}.tabs button{min-height:44px;padding-block:4px}.big{min-height:50px;font-size:22px}.story img{height:44vh}.touch #tFire{width:88px;height:88px}.touch #tThrow{right:calc(132px + var(--sr));width:64px;height:64px}.touch #tJump{bottom:calc(134px + var(--sb));width:56px;height:56px}.touch .h-gear{right:calc(124px + var(--sr));bottom:calc(98px + var(--sb))}.touch .h-gun{width:56px;height:56px}.touch .h-tank{height:64px}.touch #stick{left:calc(22px + var(--sl));bottom:calc(16px + var(--sb));width:112px;height:112px}}
+@media(max-width:760px){#quiz{max-width:calc(100vw - 24px);top:calc(66px + var(--st));padding-inline:44px}#pips{top:calc(20px + var(--st));left:auto;right:calc(110px + var(--sr))}#pips i{width:14px;height:14px}#goal{top:calc(70px + var(--st));font-size:16px}#mini{top:auto;bottom:calc(238px + var(--sb));right:auto;left:calc(16px + var(--sl));width:96px;height:96px}.h-lives svg{width:22px;height:26px}.h-lives{margin-left:102px;gap:1px}.edge b{font-size:16px}.nums{grid-template-columns:repeat(2,1fr)}#boss{bottom:calc(210px + var(--sb));width:64vw}}
 @media(max-width:760px) and (orientation:portrait){.side{width:100%;height:66%;margin-top:auto;border-inline-end:0;border-top:6px solid var(--ink);padding:14px 16px calc(14px + var(--sb));gap:10px}[dir=rtl] .side{padding-inline:16px}.side h1{font-size:32px}.tag{display:none}.tabs button{padding:6px 8px;min-height:52px}.tabs b{font-size:15px}.tabs span{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#hud *{animation-duration:.01s!important}#cheer.go,#banner{animation-duration:1.5s!important}}
