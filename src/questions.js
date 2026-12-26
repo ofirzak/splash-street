@@ -97,7 +97,7 @@ const SHAPE = { spelling: 'seq', 'order numbers': 'order', sentences: 'order' };
 // flavour: 'pick' (vests), 'seq' (moving targets), 'order' (vests in order). It is a wish: with one topic chosen, that topic always wins.
 // Missed questions come back a few rounds later.
 export class Asker {
-  constructor({ subject = 'mix', grade = 3, topics = {}, lang = 'both', list = '', enemies = 4 }) { Object.assign(this, { subject, grade, lang, enemies, list: parseList(list), recent: [], missed: [], n: 0 }); this.on = {}; for (const s of ['math', 'english']) { const all = topicsFor(s, grade), mine = all.filter(k => topics[s]?.includes(k)); this.on[s] = mine.length ? mine : all; } }
+  constructor({ subject = 'mix', grade = 3, topics = {}, lang = 'en', list = '', enemies = 4 }) { Object.assign(this, { subject, grade, lang, enemies, list: parseList(list), recent: [], missed: [], n: 0 }); this.on = {}; for (const s of ['math', 'english']) { const all = topicsFor(s, grade), mine = all.filter(k => topics[s]?.includes(k)); this.on[s] = mine.length ? mine : all; } }
   next(flavour) {
     N = this.enemies; this.n++; const due = this.missed.findIndex(m => m.flavour === flavour && this.n >= m.at); if (due >= 0) { const r = this.missed.splice(due, 1)[0].round; return { ...r, options: r.options && shuffle(r.options), again: true }; }
     for (let i = 0; ; i++) { const r = { ...this.make(flavour), flavour }, id = (r.q.big || '') + (r.q.any || r.q.en) + r.answer + r.items; if (i < 30 && this.recent.includes(id)) continue; this.recent.push(id); if (this.recent.length > 14) this.recent.shift(); return r; } }
