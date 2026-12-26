@@ -147,11 +147,14 @@ addEventListener('pointerup', up); addEventListener('pointercancel', up); docume
 
 // ------------------------------------------------------------------ controllers: with one, it plays the game like the keyboard does; two players need two of them
 function setPad(on) { if (on === padMode) return; padMode = on; document.body.classList.toggle('pads', on); if (on && game) { if (touch) setTouch(false); document.exitPointerLock?.(); if (game.mode !== 'play') focus($('panel')); } if (!on && game) game.pad = null; }
+const arrowTurn = [];
 function drive(p, d, dt) { // one controller moves one player
   const i = game.inp, one = d.type === 'one' || d.steer, slow = game.lock ? .6 : 1; game.pad = d.type; i.fire = d.fire;
   if (one) { i.y = -d.y; i.x = d.x * .4; game.yaw -= d.x * Math.abs(d.x) ** .4 * 2.3 * set.look ** .5 * dt; if (!game.assist(dt, d.fire ? 1.2 : .45, d.fire ? 8 : 1.6)) game.pitch += (.08 - game.pitch) * (1 - Math.exp(-3 * dt)); }
   else { i.x = d.x; i.y = -d.y; const bend = (v) => v * Math.abs(v) ** .5; game.yaw -= bend(d.rx) * 3.3 * set.look * slow * dt; game.pitch = Math.max(-.62, Math.min(.72, game.pitch + bend(d.ry) * 2 * set.look * slow * dt)); if (d.fire && Math.hypot(d.rx, d.ry) < .1) game.assist(dt, .3, 3); }
-  i.run = Math.hypot(d.x, d.y) > .93 && !d.fire; const h = d.hit; if (h.jump || h.jump2) game.jump(); if (h.throw) game.throwIt(); if (h.kind) game.cycleKind(); if (h.gun) game.cycle(); if (h.view) flip(); if (h.menu) pause(); else if (h.map) pause('map'); }
+  // the arrow buttons walk and turn too, for a controller whose sticks do not get through
+  arrowTurn[p.no] = (arrowTurn[p.no] || 0) + (d.ax - (arrowTurn[p.no] || 0)) * (1 - Math.exp(-12 * dt)); if (d.ay) i.y = d.ay; if (Math.abs(arrowTurn[p.no]) > .01) game.yaw -= arrowTurn[p.no] * 2.1 * dt; if (!one && !d.ax && (d.ay || d.fire) && Math.hypot(d.x, d.y, d.rx, d.ry) < .1) game.assist(dt, d.fire ? 1.2 : .45, d.fire ? 8 : 1.6);
+  i.run = (Math.hypot(d.x, d.y) > .93 || d.ay > 0) && !d.fire; const h = d.hit; if (h.jump || h.jump2) game.jump(); if (h.throw) game.throwIt(); if (h.kind) game.cycleKind(); if (h.gun) game.cycle(); if (h.view) flip(); if (h.menu) pause(); else if (h.map) pause('map'); }
 let count = 0, seen = '', held = 0, again = 0, seats = []; // seats: which controller belongs to which player
 const suNext = (m) => { const k = STEPS[su.i]; if (m) su.map[k] = m; su.i++; if (k === 'lookRight' && !m) su.i++; pads.learn = null; if (su.i >= STEPS.length) { if (Object.keys(su.map).length) { pads.maps[pads.sig] = su.map; store({ pads: pads.maps }); } } show('setup'); };
 let solo = null; // which controller plays when there are several and one player: the last one a button was pressed on

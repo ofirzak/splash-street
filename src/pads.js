@@ -35,7 +35,9 @@ function chosen(raw, base, map) {
     mine = ['fire', 'throw', 'jump'].map(at).filter(Boolean); b = b.map(v => mine.includes(v) ? OFF : v);
   for (const k in SPOT) if (map[k]) b[SPOT[k]] = at(k) || OFF; if (map.jump) b[/nintendo|joy-?con|pro controller|57e\b/i.test(base.id) ? 1 : 0] = at('jump') || OFF;
   const ax = (k) => { const m = map[k], v = m && raw[m.p]?.axes[m.a]; if (m?.h !== undefined) return v === undefined || idle(v) ? 0 : Math.cos((eighth(v) - m.h) * Math.PI / 4); return m && v !== undefined ? Math.max(-1, Math.min(1, (v - m.r) * m.s)) : 0; };
-  return { id: base.id, index: base.index, connected: true, buttons: b, two: true, steer: !map.lookRight, axes: [ax('right'), -ax('up'), ax('lookRight'), -ax('lookUp')] };
+  // a step that was skipped keeps what the controller does by itself
+  const own = (k, i, s = 1) => map[k] ? ax(k) * s : base.axes[i] || 0, two = !lone(base);
+  return { id: base.id, index: base.index, connected: true, buttons: b, two: true, steer: !map.lookRight && !(two && Math.hypot(base.axes[2] || 0, base.axes[3] || 0) > DEAD), axes: [own('right', 0), own('up', 1, -1), map.lookRight || two ? own('lookRight', 2) : 0, map.lookUp || two ? own('lookUp', 3, -1) : 0] };
 }
 
 export class Pads {
@@ -59,7 +61,7 @@ export class Pads {
       const on = g.buttons.map(b => b.pressed || b.value > .35), was = this.was.get(g.index) || on, H = HITS[type], hit = {}; this.was.set(g.index, on);
       for (const k in H) hit[k] = !!on[H[k]] && !was[H[k]];
       const [x, y] = stick(g.axes[0], g.axes[1]), [rx, ry] = one ? [0, 0] : stick(g.axes[2], g.axes[3]), yes = nin ? 1 : 0;
-      return { index: g.index, type, nin, steer: !!g.steer, name: g.id.replace(/\s*\(?(standard gamepad|vendor:|057e).*$/i, ''), down: on.flatMap((v, i) => v ? [i] : []), x, y, rx, ry, fire: FIRE[type].some(i => on[i]), hit, yes: (on[yes] && !was[yes]) || (one && on[0] && !was[0]), no: !one && on[1 - yes] && !was[1 - yes],
+      return { index: g.index, type, nin, steer: !!g.steer, ax: one ? 0 : (on[15] ? 1 : 0) - (on[14] ? 1 : 0), ay: one ? 0 : (on[12] ? 1 : 0) - (on[13] ? 1 : 0), name: g.id.replace(/\s*\(?(standard gamepad|vendor:|057e).*$/i, ''), down: on.flatMap((v, i) => v ? [i] : []), x, y, rx, ry, fire: FIRE[type].some(i => on[i]), hit, yes: (on[yes] && !was[yes]) || (one && on[0] && !was[0]), no: !one && on[1 - yes] && !was[1 - yes],
         dx: (on[15] ? 1 : 0) - (on[14] ? 1 : 0) || (Math.abs(x) > .5 ? Math.sign(x) : 0), dy: (on[13] ? 1 : 0) - (on[12] ? 1 : 0) || (Math.abs(y) > .5 ? Math.sign(y) : 0), used: on.some(Boolean) || Math.hypot(x, y, rx, ry) > .05 }; });
     return this.list;
   }
