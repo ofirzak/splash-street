@@ -97,7 +97,7 @@ h1,h2,.d{font-family:Titan,Rubik,Comic,sans-serif;font-weight:900;line-height:1.
 #tJump svg{width:34px;height:34px}
 #pad button.dn{transform:scale(.93);filter:brightness(1.08)}
 .touch #gear{right:calc(136px + var(--sr));bottom:calc(114px + var(--sb));align-items:center;flex-direction:row}
-.touch #throwK{display:none}
+.touch #throwK{display:none}.touch.many #throwK{display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:15px}.touch.many #throwK>*{display:none}.touch.many #throwK::after{content:'⇄';font:700 26px/1 Rubik,sans-serif;color:var(--ink)}
 .touch #gun{width:66px;height:66px;padding:5px;border-radius:17px}
 .touch #tank{height:84px;width:26px}
 .touch #toast{bottom:calc(230px + var(--sb))}

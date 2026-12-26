@@ -1,5 +1,5 @@
 // Menus, heads-up display and controls. The game reports what happens; this file shows it.
-import { Game, LEVELS, PLACES } from './game.js';
+import { Game, LEVELS, PLACES, KINDS } from './game.js';
 import { TOPICS, topicsFor, parseList } from './questions.js';
 import { HAIR_COLORS, CLOTH_COLORS } from './characters.js';
 import { NODES, EDGES, edgePts } from './network.js';
@@ -21,7 +21,7 @@ const gname = (g) => lang === 'he' ? 'אבגדהו'[g - 1] + '׳' : String(g);
 // ------------------------------------------------------------------ what the game tells us
 const hud = {
   hud(g) { $('lives').innerHTML = Array.from({ length: g.lvl.lives }, (_, i) => DROP.replace('<svg', `<svg class="${i < g.lives ? '' : 'off'}"`)).join(''); $('lives').ariaLabel = `${t('lives')}: ${g.lives}`; $('stars').textContent = g.stars; const c = g.ch; $('pips').innerHTML = c ? Array.from({ length: c.total }, (_, i) => `<i class="${i < c.n ? 'on' : ''}"></i>`).join('') : PLACES.filter(p => !p.boss).map(p => `<i class="${g.done.has(p.id) ? 'on' : ''}"></i>`).join(''); this.gear(g); },
-  gear(g) { $('gun').firstChild.src = `img/${g.winter ? 'w' : 'g'}_${g.gun}.webp`; $('gun').ariaLabel = t(g.gun); for (const id of ['throwK', 'tThrow']) { const b = $(id); b.children[0].src = `img/${g.winter ? 'w' : 'p'}_${g.kind}.webp`; b.children[1].textContent = g.ammo[g.kind]; b.style.filter = g.ammo[g.kind] ? '' : 'grayscale(1)'; } $('throwK').ariaLabel = t(g.kind); },
+  gear(g) { document.body.classList.toggle('many', KINDS.filter(k => g.ammo[k] > 0).length > 1); $('gun').firstChild.src = `img/${g.winter ? 'w' : 'g'}_${g.gun}.webp`; $('gun').ariaLabel = t(g.gun); for (const id of ['throwK', 'tThrow']) { const b = $(id); b.children[0].src = `img/${g.winter ? 'w' : 'p'}_${g.kind}.webp`; b.children[1].textContent = g.ammo[g.kind]; b.style.filter = g.ammo[g.kind] ? '' : 'grayscale(1)'; } $('throwK').ariaLabel = t(g.kind); },
   goal(s) { $('goal').textContent = s; },
   toast(s, ms = 2000) { $('toast').textContent = s; clearTimeout(this.tt); this.tt = setTimeout(() => $('toast').textContent = '', ms); },
   banner(a, b) { const e = $('banner'); e.children[0].textContent = a; e.children[1].textContent = b; e.dir = lang === 'he' ? 'rtl' : 'ltr'; e.hidden = true; void e.offsetWidth; e.hidden = false; clearTimeout(this.bt); this.bt = setTimeout(() => e.hidden = true, 2250); },
