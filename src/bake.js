@@ -10,7 +10,7 @@ export function merge(meshes, inv, uv, tint) {
   let v = 0, i = 0; const mat = new T.Matrix4(), nm = new T.Matrix3(), p = new T.Vector3(), c = new T.Color();
   for (const m of meshes) { const g = m.geometry, a = g.attributes, n = a.position.count; mat.multiplyMatrices(inv, m.matrixWorld); nm.getNormalMatrix(mat); c.copy(m.material.color); tint?.(c); const d = m.material.userData;
     for (let k = 0; k < n; k++) { p.fromBufferAttribute(a.position, k).applyMatrix4(mat).toArray(P, (v + k) * 3); p.fromBufferAttribute(a.normal, k).applyMatrix3(nm).normalize().toArray(N, (v + k) * 3);
-      if (uv) { U[(v + k) * 2] = a.uv.getX(k); U[(v + k) * 2 + 1] = a.uv.getY(k); } else { c.toArray(C, (v + k) * 3); A[(v + k) * 2] = d.gloss; A[(v + k) * 2 + 1] = d.glow; } }
+      if (uv) { U[(v + k) * 2] = a.uv.getX(k); U[(v + k) * 2 + 1] = a.uv.getY(k); } else { if (a.tint) { C[(v + k) * 3] = c.r * a.tint.getX(k); C[(v + k) * 3 + 1] = c.g * a.tint.getY(k); C[(v + k) * 3 + 2] = c.b * a.tint.getZ(k); } else c.toArray(C, (v + k) * 3); A[(v + k) * 2] = d.gloss; A[(v + k) * 2 + 1] = d.glow; } }
     if (g.index) for (let k = 0; k < g.index.count; k++) I[i++] = g.index.getX(k) + v; else for (let k = 0; k < n; k++) I[i++] = k + v; v += n; }
   const o = new T.BufferGeometry(); o.setAttribute('position', new T.BufferAttribute(P, 3)); o.setAttribute('normal', new T.BufferAttribute(N, 3));
   if (uv) o.setAttribute('uv', new T.BufferAttribute(U, 2)); else { o.setAttribute('color', new T.BufferAttribute(C, 3)); o.setAttribute('aux', new T.BufferAttribute(A, 2)); }

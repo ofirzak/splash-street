@@ -3,6 +3,7 @@ import { Game, LEVELS, PLACES } from './game.js';
 import { TOPICS, topicsFor, parseList } from './questions.js';
 import { HAIR_COLORS, CLOTH_COLORS } from './characters.js';
 import { NODES, EDGES, edgePts } from './network.js';
+import { loadModels } from './models.js';
 import { t, setUi, setCold, ui as lang } from './text.js';
 import { sfx, wake, snd, speak, canSpeak } from './audio.js';
 import { V } from './kit.js';
@@ -120,7 +121,7 @@ addEventListener('pointerup', up); addEventListener('pointercancel', up); docume
 // ------------------------------------------------------------------ go
 async function boot() {
   setUi(set.ui); setCold(set.season === 'winter'); snd.bells = set.season === 'winter'; snd.fx = set.fx; snd.music = set.music; setTouch(touch); $('load').lastElementChild.textContent = t('loading'); $('load').dir = set.ui === 'he' ? 'rtl' : 'ltr';
-  await Promise.race([Promise.all(['700 40px Andika', '40px Titan', '700 20px Rubik', '900 20px Rubik', '600 20px Comic', '800 20px Comic', '700 20px Fredoka'].flatMap(f => [document.fonts.load(f, 'aA1'), document.fonts.load(f, 'אב')])), new Promise(r => setTimeout(r, 4000))]).catch(() => {}); await new Promise(r => setTimeout(r, 40));
+  await Promise.all([loadModels(), Promise.race([Promise.all(['700 40px Andika', '40px Titan', '700 20px Rubik', '900 20px Rubik', '600 20px Comic', '800 20px Comic', '700 20px Fredoka'].flatMap(f => [document.fonts.load(f, 'aA1'), document.fonts.load(f, 'אב')])), new Promise(r => setTimeout(r, 4000))]).catch(() => {})]); await new Promise(r => setTimeout(r, 40));
   try { game = window.splash = new Game(view, hud, set.season === 'winter'); } catch (e) { console.error(e); $('load').lastElementChild.textContent = t('nogl'); return; }
   game.touch = touch; game.dress(set); game.title(); game.warm(); show('title'); $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 450); if (window.splashManual) return;
   let n = 0, prev = performance.now(); const tank = $('tank'), fill = tank.firstElementChild, cross = $('cross'); let lastTank = -1;

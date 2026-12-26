@@ -4,8 +4,8 @@
   "description": "A 3D water-fight game that practises maths and English, in Hebrew and English",
   "scripts": {
     "start": "npx --yes http-server game -p 8080 -c-1",
-    "build": "rm -rf dist && cp -rL game dist",
-    "test": "node board/check-questions.mjs && node board/check-routes.mjs"
+    "build": "node board/build.mjs",
+    "test": "node board/check-questions.mjs && node board/check-routes.mjs && node board/check-models.mjs"
   },
   "dependencies": {
     "@fontsource/andika": "^6.0.0",

@@ -1,0 +1,12 @@
+// Reads game/models/models.json and each .glb in it, without a browser: is it usable, and light enough for a tablet?
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const dir = process.argv[2] || path.join(path.dirname(fileURLToPath(import.meta.url)), '../game/models'), SWAPS = ['car', 'tree', 'lamp', 'hydrant', 'snowpile', 'ducky', 'pump', 'shower', 'whale'];
+const { models } = JSON.parse(fs.readFileSync(path.join(dir, 'models.json'))); let bad = 0, total = 0;
+for (const m of models) { const no = [], warn = []; let info = '';
+  if (!m.at && !m.replace) no.push('needs "at" or "replace"'); if (m.replace && !SWAPS.includes(m.replace)) no.push(`cannot replace "${m.replace}"`); if (m.at && !(Array.isArray(m.at) && m.at.every(p => Array.isArray(p) && p.length >= 2 && p.every(Number.isFinite)))) no.push('"at" must be a list of [x, z, turn]'); if (m.season && !['summer', 'winter'].includes(m.season)) no.push('"season" must be summer or winter');
+  try { const b = fs.readFileSync(path.join(dir, m.file)); if (b.toString('latin1', 0, 4) !== 'glTF') throw new Error('is not a .glb file'); const g = JSON.parse(b.toString('utf8', 20, 20 + b.readUInt32LE(12))); if (!g.meshes?.length) throw new Error('has no meshes');
+    for (const e of g.extensionsRequired ?? []) if (/draco|meshopt|basisu/i.test(e)) throw new Error('is compressed: export again with Compression off'); if ([...(g.buffers ?? []), ...(g.images ?? [])].some(x => x.uri && !x.uri.startsWith('data:'))) throw new Error('needs other files: export as glTF Binary (.glb)');
+    const per = g.meshes.map(x => x.primitives.reduce((s, p) => s + g.accessors[p.indices ?? p.attributes.POSITION].count / 3, 0)), tris = Math.round((g.nodes ?? []).reduce((s, n) => s + (n.mesh === undefined ? 0 : per[n.mesh]), 0)), n = m.at?.length ?? 1; total += tris * n; info = `${tris} triangles x ${n}, ${Math.round(b.length / 1024)} KB`; if (tris > 5000) warn.push('heavy: try the Decimate modifier, aim for under 5000 triangles'); if (b.length > 2e6) warn.push('over 2 MB: use smaller pictures');
+  } catch (e) { no.push(e.code === 'ENOENT' ? 'file not found' : e.message); }
+  bad += no.length > 0; console.log(no.length ? 'BAD ' : warn.length ? 'WARN' : 'ok  ', m.file, info, [...no, ...warn].join('; ')); }
+console.log(`models ${models.length}, ${total} triangles in all, bad ${bad}`); if (bad) process.exit(1);
