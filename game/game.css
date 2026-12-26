@@ -171,7 +171,7 @@ h1,h2,.d{font-family:Titan,Rubik,Comic,sans-serif;font-weight:900;line-height:1.
 .keys{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;align-items:center;font-size:17px}
 .keys b{background:var(--ink);color:#fff;border-radius:9px;padding:5px 11px;font-size:15px;justify-self:start}
 #whoName{width:100%;min-height:60px;font:700 26px Fredoka,Rubik,sans-serif;padding:6px 16px;border:3px solid var(--ink);border-radius:15px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
-.side .go{flex-wrap:wrap}.side .go .big{flex:1 0 100%}.side .go .alt{flex:1 0 auto}
+.side .go:has(.alt+.alt){flex-wrap:wrap}.side .go:has(.alt+.alt) .big{flex:1 0 100%}.side .go:has(.alt+.alt) .alt{flex:1 0 auto}
 .big small{display:block;font:700 15px/1.3 Rubik,sans-serif}
 .games{display:grid;gap:9px;max-height:46vh;overflow:auto;padding:6px;margin:-6px}.games>div{display:flex;gap:8px}
 .games .alt:first-child{flex:1;text-align:start;padding:9px 16px}.games b{display:block;font-size:20px;line-height:1.2}.games span{font-size:15px}.games [aria-pressed=true]{background:var(--mint)}.games .del{flex:none}
