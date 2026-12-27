@@ -5,7 +5,7 @@
   "scripts": {
     "start": "npx --yes http-server game -p 8080 -c-1",
     "build": "node board/build.mjs",
-    "test": "node board/check-questions.mjs && node board/check-routes.mjs && node board/check-models.mjs"
+    "test": "node board/check-questions.mjs && node board/check-routes.mjs && node board/check-models.mjs && node board/check-side.mjs"
   },
   "dependencies": {
     "@fontsource/andika": "^6.0.0",

@@ -104,6 +104,12 @@ h1,h2,.d{font-family:Titan,Rubik,Comic,sans-serif;font-weight:900;line-height:1.
 #flash{position:absolute;inset:0;pointer-events:none;background:#fff;opacity:0}
 .pt{position:absolute;pointer-events:none;font:900 26px Rubik;color:var(--sun);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;animation:rise .9s forwards}
 
+/* hidden places: side-on, so no crosshair, map or change of view; the picture opens from a circle */
+.nook .h-cross,.nook #mini,.nook #bView,.nook .edge{display:none}
+#iris{position:absolute;left:50%;top:50%;width:0;height:0;border-radius:50%;pointer-events:none;visibility:hidden}
+#iris.go{animation:iris .75s ease-in}
+@keyframes iris{from{visibility:visible;width:0;height:0;margin:0;box-shadow:0 0 0 200vmax var(--ink)}to{visibility:visible;width:150vmax;height:150vmax;margin:-75vmax;box-shadow:0 0 0 200vmax var(--ink)}}
+
 /* one half of the screen for each player */
 .pane{position:absolute;inset:0}
 .duo .pane{right:50%;overflow:hidden;border-right:3px solid var(--ink)}
