@@ -1,8 +1,8 @@
 // The hidden places are side-on levels, one metre to a tile. This file holds only their maps and the running and jumping, so it can be checked without drawing anything.
-// #  block   =  plank you can jump up through   ?  surprise block   !  empty surprise block   A  answer block   X  used answer block   G  gate
+// #  solid ground   =  plank you can jump up through   ?  floating supply basket   A  hanging answer balloon   G  gate
 export const TALL = 1.25, HALF = .28, RUN = 6, FAST = 7.4, FALL = 30, HOP = 14.1; // a jump reaches 3.3 tiles
 const PER = 4.4; // every moving plank takes this long there and back
-const SOLID = new Set('#?!AXG');
+const SOLID = new Set('#G');
 export const MAPS = {
   // up through the big tree
   tree: { w: 24, h: 36, start: [2.5, 2], door: [21.5, 26], chest: [17.5, 26], draw(f) { f(0, 23, 0, 1, '#'); f(0, 0, 2, 35, '#'); f(23, 23, 2, 35, '#');
@@ -27,6 +27,8 @@ export function makeMap(id) { const m = MAPS[id], g = Array.from({ length: m.h }
 export const at = (L, x, y) => x < 0 || x >= L.w || y >= L.h ? '#' : y < 0 ? ' ' : L.g[y][x];
 export const solid = (L, x, y) => SOLID.has(at(L, x, y));
 export const moverAt = (m, t) => { const k = .5 - .5 * Math.cos(t * 2 * Math.PI / PER); return [m.x + m.dx * k, m.y + m.dy * k]; };
+// Baskets and answer balloons hang in the air. Water goes up to them from anywhere below, a step or so to either side.
+export const inReach = (b, [x, y]) => Math.abs(x + .5 - b.x) < 1.45 && y + .5 > b.y + 1 && y + .5 < b.y + 5;
 export const newBody = (x, y) => ({ x, y, vx: 0, vy: 0, on: true, coy: 0, buf: 0, ride: null, drop: 0, safe: [x, y] });
 // The gate opens: a plank stays where it was a floor, so nobody falls back through.
 export function openGate(L, q) { for (let y = 0; y < L.h; y++) for (let x = 0; x < L.w; x++) if (L.g[y][x] === 'G' && Math.abs(x - q.x) < 3) L.g[y][x] = L.id === 'tree' ? '=' : ' '; q.open = true; }

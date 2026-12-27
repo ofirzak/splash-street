@@ -23,7 +23,7 @@ Then open http://localhost:8080. The game needs a web server; opening `index.htm
 - `src/saves.js` keeps the saved games, one for each child: in the browser, and also in the player's own Claude account when the game runs as a Claude artifact.
 - `src/pads.js` reads the controllers and holds the button layout. What belongs to one player is listed at the top of the `Game` part of `src/game.js`.
 - `src/winter.js` holds everything that belongs to winter: launchers, snowmen, snow piles, colours and falling snow.
-- `src/nook.js` holds the hidden places: two houses with an open door and the ladder of the tree house lead into side-on worlds of running and jumping, with a question at each gate. Their maps and the rules of movement are in `src/side-level.js`; `board/check-side.mjs` proves that everything in them can be reached.
+- `src/nook.js` holds the hidden places: two houses with an open door and the ladder of the tree house lead into side-on worlds of running and jumping, with a question at each gate, answered by splashing the right water balloon. Their maps and the rules of movement are in `src/side-level.js`; `board/check-side.mjs` proves that everything in them can be reached.
 - `board/` holds the checks and the design-board scripts. `project/` holds the design board's pages.
 
 `npm run build` writes a copy to `dist/` with the link replaced by real files and the models packed as `.json` (some hosts refuse `.glb`), ready to host. `npm test` checks the questions, the routes and the models. The other checks, such as `node board/bot.cjs 0 mix 3`, also need Playwright.
