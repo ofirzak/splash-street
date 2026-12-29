@@ -183,7 +183,7 @@ async function boot() {
   game.touch = touch; game.dress(set); game.title(); game.warm(); show('title'); saves.connect(); $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 450); if (window.splashManual) return;
   let n = 0, prev = performance.now();
   const loop = (now) => { requestAnimationFrame(loop); const dt = Math.min(.05, (now - prev) / 1000); prev = now; padStep(dt); if (game.mode === 'play') { keyInput(dt); if (joy === null && touch) { game.inp.x = game.inp.y = 0; } } game.frame(now); document.body.classList.toggle('duo', game.views > 1); document.body.classList.toggle('fin', game.duo && !!game.win); panes[1].el.hidden = game.views < 2;
-    if (game.mode === 'play') { game.each(p => { const P = panes[p.no]; if (Math.abs(game.tank - (P.was ?? -1)) > .004) { P.was = game.tank; P.tank.firstElementChild.style.transform = `scaleY(${game.tank})`; P.tank.classList.toggle('low', game.tank < .2); } P.cross.classList.toggle('on', !!game.lock); hud.edges(game); }); if (n++ % 5 === 0) drawMap($('mini').firstElementChild); } };
+    if (game.mode === 'play') { game.each(p => { const P = panes[p.no]; if (Math.abs(game.tank - (P.was ?? -1)) > .004) { P.was = game.tank; P.tank.firstElementChild.style.transform = `scaleY(${game.tank})`; P.tank.classList.toggle('low', game.tank < .2); } P.cross.classList.toggle('on', !!game.lock); if (!game.nook) { const [x, y] = game.sight(1 / 60); P.cross.style.left = (50 + x * 50).toFixed(2) + '%'; P.cross.style.top = (50 - y * 50).toFixed(2) + '%'; } hud.edges(game); }); if (n++ % 5 === 0) drawMap($('mini').firstElementChild); } };
   requestAnimationFrame(loop);
 }
 boot();
